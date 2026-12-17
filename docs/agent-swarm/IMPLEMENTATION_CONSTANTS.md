@@ -64,12 +64,12 @@ rpcUrl               = "https://api.coinset.org"
 explorerUrl          = "https://spacescan.io/"
 explorer2Url         = "https://xchscan.com/"
 messageToll          = 1_000_000_000n  (mojos)
-signatureThreshold   = 6
+signatureThreshold   = 4
 confirmationMinHeight = 32
 prefix               = "xch"
 portalLauncherId     = "46e2bdbbcd1e372523ad4cd3c9cf4b372c389733c71bb23450f715ba5aa56d50"
 aggSigData           = "ccd5bb71183532bff220ba46c268991a3ff07eb358e8255a65c30a2dce0e5fbb"
-multisigThreshold    = 6
+multisigThreshold    = 4
 ```
 
 ### Chia — Testnet11
@@ -97,7 +97,7 @@ chainId              = 1  (mainnet)
 rpcUrl               = process.env.ETH_RPC
 explorerUrl          = "https://etherscan.io"
 messageToll          = 0.00001 ETH  (ethers.parseEther("0.00001"))
-signatureThreshold   = 6
+signatureThreshold   = 4
 confirmationMinHeight = 64
 portalAddress        = "0x2593C582B7a24d94Ba0056B493Fd4048bd99fc3F"
 erc20BridgeAddress   = "0x208b80E85dAC3354DD80f72cC272297909EE81b7"
@@ -128,7 +128,7 @@ chainId              = 8453  (base mainnet)
 rpcUrl               = process.env.BASE_RPC
 explorerUrl          = "https://basescan.org"
 messageToll          = 0.00001 ETH
-signatureThreshold   = 6
+signatureThreshold   = 4
 confirmationMinHeight = 64
 l1BlockContractAddress = "0x4200000000000000000000000000000000000015"
 portalAddress        = "0x382bd36d1dE6Fe0a3D9943004D3ca5Ee389627EE"
@@ -157,21 +157,19 @@ erc20BridgeAddress   = "0x1e15a85558042aa1378071853dA500D3A3669214"
 ## Validator Keys
 
 ### Mainnet Chia Validator BLS Pubkeys (validatorInfos for CHIA_NETWORK)
-10 keys configured; threshold = 6. Last key is always a placeholder `c000...00`.
+7 keys configured; threshold = 4. Last key is always a placeholder `c000...00`.
 See src/app/bridge/config.tsx CHIA_NETWORK mainnet validatorInfos array.
+(Rekey 2026-12: validators at indices 0, 6, 8 of the previous 10-key set were removed.)
 
 ### Mainnet EVM Validator ECDSA Addresses (validatorInfos for ETH/BASE)
-10 addresses configured; threshold = 6.
+7 addresses configured; threshold = 4.
 ```
-0x12a67BDC9a74dc0Bde185d6cA03480a16BFB0E96
 0x0838a3f6B6465BF44898c91B89823B4D743001Cb
 0x9b03A7e2868B922D0f24bedC63145EDb04697A60
 0xDd0f7b677cD79A28Faf43A1140251fd804341943
 0xCEc9e92B3C9D7fd7f8211FB8CaD24ba064A9185c
 0x9EC3559492Cd4F1109EE6467B052184F79C28fe7
-0xe456b36224f163242778db6C877eaED81922166F
 0xAd2169657d32B302a6519C545B5425608e4aC4E2
-0x8094548A72eadAC2742F368E9e8Bf644FF17D03f
 0x5110FB4762021ad3954Bdf2caBF4510C0ACd6d2f
 ```
 
@@ -209,15 +207,12 @@ wss://relay.testnet.giritec.com
 
 ### NOSTR_CONFIG.validatorKeys — Mainnet (Nostr pubkeys corresponding to EVM validator addresses)
 ```
-db5790fd1aac8f0cb60879cd468b0cc845e5b692350ef7a26d4776c4f6da3776
 ad4bc8487872b07d5acd9dd4ee11906e107a97945f2141eb60d6f0880c29f8e7
 85146a6d0a14a2ae1e8eaa27142f7880caf5fe4428e11fb1fcdc0dc010a8829a
 ca0085b5cae15bcc80740bb62ab3688cee8fc88dd9520edf23ce120217e653e5
 5e9a145844238c5968c79a86fa614acc79edd1628e2267e06495a0b2e4aab7ba
 7eff2950197deca52b67901a9641f4e4aac84b8bdd973d44edc6d73fb98af259
-7567a34d43e5fbed05afe8b085eadf2462a9f9cf8e1bbb53701ecb9e04e8c09c
 10eade3fefcf87d15235bf23e9e6c23bef85aac2762badabe18567fe603c1945
-e0a2e65ee292aff65b0fa92a74541a4e5b54f2919bfa6dba08e7df25b4300fb6
 2239f413ce7b399ad1e91e2fb4742960d73637b87a3616c4a28771cc84fb648e
 ```
 Index N in validatorKeys corresponds to index N in EVM validatorInfos. This mapping is used in getSigsAndSelectors to recover addresses.
